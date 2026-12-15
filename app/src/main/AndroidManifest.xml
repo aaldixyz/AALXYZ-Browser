@@ -5,7 +5,7 @@
 
     <application
         android:label="AALXYZ Browser"
-        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:supportsRtl="true">
@@ -20,5 +20,6 @@
             </intent-filter>
 
         </activity>
+
     </application>
 </manifest>
