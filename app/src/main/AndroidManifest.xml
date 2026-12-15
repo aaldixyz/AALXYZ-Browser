@@ -5,6 +5,7 @@
 
     <application
         android:label="AALXYZ Browser"
+        android:icon="@drawable/aalxyzbrowser_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
