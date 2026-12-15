@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <meta name="description" content="AALXYZ Browser - Fast, Private, Simple">
+  <title>AALXYZ Browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h2>AALXYZ</h2>
+      <small>BROWSER</small>
+    </div>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()">◐</button>
+</header>
+
+<!-- TAB BAR -->
+<div class="tabs-area">
+  <div id="tabsList" class="tabs-list"></div>
+  <button class="add-tab" onclick="newTab()">＋</button>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- NORMAL HOME -->
+  <section id="normalHome">
+
+    <section class="welcome">
+      <div class="hero-logo">A</div>
+      <h1>AALXYZ <span>Browser</span></h1>
+      <p>FAST. PRIVATE. SIMPLE.</p>
+    </section>
+
+    <section class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        id="address"
+        type="text"
+        placeholder="Cari atau masukkan alamat website..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter')goToAddress()">
+      <button onclick="goToAddress()">➜</button>
+    </section>
+
+    <section class="quick-section">
+      <div class="section-heading">
+        <h3>Quick Access</h3>
+        <span>SHORTCUTS</span>
+      </div>
+
+      <div class="shortcuts">
+        <button class="shortcut" onclick="navigate('https://www.google.com')">
+          <div class="shortcut-icon google">G</div>
+          <span>Google</span>
+        </button>
+
+        <button class="shortcut" onclick="navigate('https://www.youtube.com')">
+          <div class="shortcut-icon youtube">▶</div>
+          <span>YouTube</span>
+        </button>
+
+        <button class="shortcut" onclick="navigate('https://www.facebook.com')">
+          <div class="shortcut-icon facebook">f</div>
+          <span>Facebook</span>
+        </button>
+
+        <button class="shortcut" onclick="navigate('https://www.wikipedia.org')">
+          <div class="shortcut-icon wiki">W</div>
+          <span>Wikipedia</span>
+        </button>
+
+        <button class="shortcut" onclick="navigate('https://duckduckgo.com')">
+          <div class="shortcut-icon duck">D</div>
+          <span>DuckDuckGo</span>
+        </button>
+
+        <button class="shortcut" onclick="navigate('https://www.bing.com')">
+          <div class="shortcut-icon bing">B</div>
+          <span>Bing</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="tools-section">
+      <div class="section-heading">
+        <h3>Browser Tools</h3>
+        <span>YOUR BROWSER</span>
+      </div>
+
+      <div class="tools-grid">
+        <button class="tool" onclick="showBookmarks()">
+          <span>☆</span>
+          <div><b>Bookmark</b><small>Situs tersimpan</small></div>
+        </button>
+
+        <button class="tool" onclick="showHistory()">
+          <span>◷</span>
+          <div><b>History</b><small>Riwayat browsing</small></div>
+        </button>
+
+        <button class="tool" onclick="newTab()">
+          <span>＋</span>
+          <div><b>New Tab</b><small>Buka tab baru</small></div>
+        </button>
+
+        <button class="tool" onclick="toggleIncognito()">
+          <span>◉</span>
+          <div><b>Incognito</b><small>Mode penyamaran</small></div>
+        </button>
+
+        <button class="tool" onclick="toggleDesktop()">
+          <span>▣</span>
+          <div><b>Desktop Mode</b><small>Versi desktop</small></div>
+        </button>
+
+        <button class="tool" onclick="showDownloads()">
+          <span>↓</span>
+          <div><b>Downloads</b><small>File unduhan</small></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="recent-section">
+      <div class="section-heading">
+        <h3>Recent History</h3>
+        <button class="clear-btn" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+  </section>
+
+  <!-- PC STYLE NEW TAB -->
+  <section id="desktopNewTab" class="desktop-newtab">
+
+    <div class="newtab-top">
+      <div class="newtab-brand">
+        <div class="newtab-logo">A</div>
+        <div>
+          <b>AALXYZ</b>
+          <small>PRIVATE BROWSING</small>
+        </div>
+      </div>
+
+      <span class="newtab-status">● PRIVATE & SECURE</span>
+    </div>
+
+    <div class="newtab-center">
+      <div id="newTabClock" class="newtab-clock">00:00</div>
+      <div id="newTabDate" class="newtab-date">Memuat tanggal...</div>
+
+      <h1>Welcome to <span>AALXYZ</span></h1>
+      <p>Your internet. Your space.</p>
+
+      <div class="pc-search">
+        <span>⌕</span>
+        <input
+          id="desktopAddress"
+          type="text"
+          placeholder="Search the web or enter a URL..."
+          onkeydown="if(event.key==='Enter')desktopSearch()">
+        <button onclick="desktopSearch()">➜</button>
+      </div>
+
+      <div class="pc-shortcuts">
+        <button onclick="navigate('https://www.google.com')">
+          <span class="pc-icon google">G</span>
+          <small>Google</small>
+        </button>
+
+        <button onclick="navigate('https://www.youtube.com')">
+          <span class="pc-icon youtube">▶</span>
+          <small>YouTube</small>
+        </button>
+
+        <button onclick="navigate('https://www.facebook.com')">
+          <span class="pc-icon facebook">f</span>
+          <small>Facebook</small>
+        </button>
+
+        <button onclick="navigate('https://www.wikipedia.org')">
+          <span class="pc-icon wiki">W</span>
+          <small>Wikipedia</small>
+        </button>
+
+        <button onclick="navigate('https://duckduckgo.com')">
+          <span class="pc-icon duck">D</span>
+          <small>DuckDuckGo</small>
+        </button>
+
+        <button onclick="navigate('https://www.bing.com')">
+          <span class="pc-icon bing">B</span>
+          <small>Bing</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="newtab-widgets">
+
+      <div class="newtab-widget">
+        <span>☆</span>
+        <div>
+          <b>Your Bookmarks</b>
+          <small id="newTabBookmarkCount">0 saved websites</small>
+        </div>
+        <button onclick="showBookmarks()">Open →</button>
+      </div>
+
+      <div class="newtab-widget">
+        <span>◷</span>
+        <div>
+          <b>Recent History</b>
+          <small id="newTabHistoryCount">0 visited websites</small>
+        </div>
+        <button onclick="showHistory()">Open →</button>
+      </div>
+
+    </div>
+
+    <div class="newtab-footer">
+      AALXYZ BROWSER · FAST · PRIVATE · SIMPLE
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>POWERED BY <b>AALXYZ</b></p>
+  <small>VERSION 1.0.0</small>
+</footer>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button onclick="browserBack()">‹<small>Back</small></button>
+  <button onclick="browserHome()">⌂<small>Home</small></button>
+  <button onclick="browserForward()">›<small>Forward</small></button>
+  <button onclick="newTab()">▢<small>New Tab</small></button>
+</nav>
+
+<!-- BOOKMARK AND HISTORY PANEL -->
+<div
+  id="panelOverlay"
+  class="panel-overlay"
+  onclick="overlayClose(event)">
+
+  <section class="browser-panel">
+    <div class="panel-handle"></div>
+
+    <div class="panel-header">
+      <h3 id="panelTitle">Bookmark</h3>
+
+      <div class="panel-actions">
+        <button onclick="saveBookmark()">＋ Simpan</button>
+        <button class="close-panel" onclick="closePanel()">✕</button>
+      </div>
+    </div>
+
+    <div id="panelContent"></div>
+  </section>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
